@@ -1,0 +1,11 @@
+{
+  "name": "imap-email-extractor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-based IMAP email extractor focused on CSS + HTML markup.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "imapflow": "^1.0.181",
+    "mailparser": "^3.7.2"
+  }
+}

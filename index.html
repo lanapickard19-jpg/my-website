@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>KRIMBOCH Tools — Email Extraction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <div><strong>KRIMBOCH Tools</strong><small>INTERNAL SUITE</small></div>
+      </div>
+      <nav class="nav">
+        <a class="nav-item active" href="#extract"><span>▣</span> Extraction</a>
+        <a class="nav-item" href="#connection"><span>◷</span> Connection</a>
+        <a class="nav-item" href="#results"><span>⌘</span> Results</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <div><b>Private session</b><small>Credentials are not saved</small></div>
+      </div>
+      <div class="sidebar-footer">IMAP WORKSPACE <span>v1.0.0</span></div>
+    </aside>
+
+    <main class="main" id="extract">
+      <header class="topbar">
+        <div class="heading">
+          <div class="app-icon">✉</div>
+          <div><h1>Email Extraction</h1><p>KRIMBOCH <span>·</span> IMAP EDITION</p></div>
+        </div>
+        <div class="top-status"><span class="status-dot"></span><span id="connectionStatus">Not connected</span></div>
+      </header>
+
+      <div class="workspace">
+        <section class="left-column">
+          <article class="panel" id="connection">
+            <div class="panel-title"><span class="title-icon">⌁</span><h2>Connection</h2></div>
+            <div class="panel-body form-stack">
+              <label>Email address<input id="email" type="email" autocomplete="username" placeholder="you@example.com"></label>
+              <div class="two-fields">
+                <label>IMAP host<input id="host" placeholder="imap.example.com" value="imap.gmail.com"></label>
+                <label>Port<input id="port" type="number" value="993" min="1" max="65535"></label>
+              </div>
+              <div class="two-fields">
+                <label>Security
+                  <select id="secure"><option value="true" selected>SSL / TLS</option><option value="false">STARTTLS / plain</option></select>
+                </label>
+                <label>Mailbox / folder<input id="mailbox" value="INBOX" placeholder="INBOX"></label>
+              </div>
+              <label>App password
+                <div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Enter app password"><button class="show-password" id="togglePassword" type="button" aria-label="Show password">◉</button></div>
+              </label>
+              <p class="hint">Use an app-specific password where your provider requires one. For other providers, enter their IMAP server and port.</p>
+              <button class="btn btn-primary full" id="testConnection"><span>↗</span> Test connection</button>
+              <div id="connectionMessage" class="inline-message" aria-live="polite"></div>
+            </div>
+          </article>
+
+          <article class="panel compact-panel">
+            <div class="panel-title"><span class="title-icon purple">▤</span><h2>Extraction mode</h2></div>
+            <div class="mode-list" id="modeList">
+              <label class="mode-option selected"><input type="radio" name="mode" value="css-markup" checked><span class="mode-symbol teal">▧</span><span><b>CSS + Markup</b><small>Full HTML with style blocks and links</small></span><i></i></label>
+              <label class="mode-option"><input type="radio" name="mode" value="newsletter-original"><span class="mode-symbol blue">✉</span><span><b>Newsletter Original</b><small>Original parsed newsletter HTML</small></span><i></i></label>
+              <label class="mode-option"><input type="radio" name="mode" value="css-only"><span class="mode-symbol violet">⌘</span><span><b>CSS Only (Clean)</b><small>Extract and clean style blocks</small></span><i></i></label>
+              <label class="mode-option"><input type="radio" name="mode" value="headers"><span class="mode-symbol yellow">≡</span><span><b>Headers Only</b><small>Email headers and metadata</small></span><i></i></label>
+              <label class="mode-option"><input type="radio" name="mode" value="body"><span class="mode-symbol gray">▤</span><span><b>Body Only</b><small>HTML body without headers</small></span><i></i></label>
+              <label class="mode-option"><input type="radio" name="mode" value="received"><span class="mode-symbol gray">⇢</span><span><b>Received Only</b><small>Received header lines</small></span><i></i></label>
+              <label class="mode-option"><input type="radio" name="mode" value="text-links"><span class="mode-symbol orange">↗</span><span><b>Extract TXT (With Links)</b><small>Readable text plus URLs</small></span><i></i></label>
+              <label class="mode-option"><input type="radio" name="mode" value="text"><span class="mode-symbol gray">T</span><span><b>Extract TXT (Plain Text)</b><small>Readable text only</small></span><i></i></label>
+            </div>
+          </article>
+        </section>
+
+        <section class="right-column">
+          <article class="panel">
+            <div class="panel-title"><span class="title-icon blue">⚙</span><h2>Extraction parameters</h2></div>
+            <div class="panel-body">
+              <div class="two-fields">
+                <label>Start from (newest email = 1)<input id="start" type="number" min="1" value="1"></label>
+                <label>Limit (maximum 50)<input id="limit" type="number" min="1" max="50" value="10"></label>
+              </div>
+              <div class="options-row">
+                <label class="check"><input id="includeDoctype" type="checkbox" checked><span>Include DOCTYPE</span></label>
+                <label class="check"><input id="addLinks" type="checkbox"><span>Add extracted links list</span></label>
+              </div>
+              <p class="hint">Messages are selected newest first from the chosen IMAP folder. Each email is processed separately in the output.</p>
+              <div class="two-fields">
+                <label>Optional subject filter<input id="subjectFilter" placeholder="e.g. Weekly Newsletter"></label>
+                <label>Optional sender filter<input id="fromFilter" placeholder="e.g. news@example.com"></label>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel results-panel" id="results">
+            <div class="panel-title result-heading">
+              <div class="title-with-icon"><span class="title-icon coral">▣</span><h2>Extraction result</h2></div>
+              <div class="result-badges"><span id="emailCount">0 emails</span><span id="charCount">0 chars</span></div>
+            </div>
+            <div class="result-meta" id="resultMeta">Your extracted content will appear here.</div>
+            <textarea id="output" spellcheck="false" placeholder="Connect your mailbox, choose CSS + Markup, then click Start Extraction."></textarea>
+            <div class="result-toolbar">
+              <div class="toolbar-left">
+                <button class="btn btn-light" id="copyBtn">▢ Copy</button>
+                <button class="btn btn-light" id="compressBtn">↗ Compress</button>
+                <button class="btn btn-light" id="titleCaseBtn">Aa Title Case</button>
+                <button class="btn btn-light" id="downloadBtn">↓ Download</button>
+              </div>
+              <span class="char-readout" id="charReadout">0 characters</span>
+              <button class="btn btn-outline" id="clearBtn">⌫ Clear</button>
+            </div>
+          </article>
+
+          <div class="start-panel">
+            <button class="btn btn-primary start-btn" id="startExtraction"><span>ϟ</span> Start Extraction</button>
+            <button class="logout-btn" id="resetBtn">↪ Clear credentials / Reset</button>
+            <div class="progress-wrap" id="progressWrap"><div class="progress-bar"><span></span></div><small id="progressText">Working…</small></div>
+          </div>
+        </section>
+      </div>
+      <footer class="page-footer">KRIMBOCH TOOLS <span>·</span> IMAP email extraction <span>·</span> Processed on request; credentials are not stored.</footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
